@@ -58,6 +58,7 @@ const projectsDev = [
   },
   {
     title: "KIT System – Production Workflow Automation",
+    image: "/previews/kit-system.jpg",
     description:
       "Developed a web application to digitize production processes, replacing manual inspection. The system allows importing product files with quantities and rejects, step by step process tracking, defect input, and exporting consolidated reports via Excel",
     tags: ["Laravel", "CSS", "Bootstrap", "jQuery", "SweetAlert2"],
@@ -65,12 +66,14 @@ const projectsDev = [
 
   {
     title: "Instructor Monitoring System",
+    image: "/previews/instructor-monitoring.jpg",
     description:
       "RFID attendance and live camera feeds help administrators verify room occupancy and report attendance by institute and section.",
     tags: ["PHP", "CSS", "Bootstrap", "IOT/Arduino", "JavaScript"],
   },
   {
     title: "Defect Tracking System",
+    image: "/previews/defect-tracking.png",
     description:
       "Barcode scans identify products, and inspectors can add or remove defects on an interactive grid to track quality issues.",
     tags: ["PHP", "CSS", "Bootstrap"],
@@ -93,7 +96,7 @@ export function Projects() {
       {projectsDev.map(({title, image, description, tags, link, github}) =>
         <article className="panel overflow-hidden" key={title}>
           {image && <img className="aspect-video w-full object-cover object-top rounded-lg mb-5"
-            loading="lazy" decoding="async" src={image} alt={title + ' homepage preview'}/>}
+            loading="lazy" decoding="async" src={image} alt={title + ' screenshot'}/>}
           <h3>{title}</h3>
           <p>{description}</p>
           <p className="text-sm">{tags.join(' · ')}</p>
