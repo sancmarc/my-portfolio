@@ -6,16 +6,16 @@
 
   --color-card: #141a1f;
 
-  --color-primary: #4169e1;
+  --color-primary: #335bcc;
   --color-primary-foreground: #ffffff;
 
   --color-secondary: #1f2830;
   --color-secondary-foreground: #29abe2;
 
   --color-muted: #252e37;
-  --color-muted-foreground: #7a8491;
+  --color-muted-foreground: #b3c1cf;
 
-  --color-border: #242b32;
+  --color-border: #344352;
 
   --radius: 0.75rem;
 
@@ -30,7 +30,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
   }
   .font-serif {
     font-family: 'Playfair Display', serif;
@@ -63,7 +63,7 @@
     from {
       opacity: 0;
       transform: translateY(20px);
-      filter: blur(10px);
+      filter: blur(2px);
     }
     to {
       opacity: 1;
@@ -150,4 +150,28 @@
     backdrop-filter: blur(16px);
     box-shadow: 0 0 20px color-mix(in srgb, #4179e1 20%, transparent);
   }
+}
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { line-height: 1.65; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.18; font-weight: 650; letter-spacing: -.03em; margin-bottom: 2rem; }
+  h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #86dcff !important; outline-offset: 3px; }
+}
+@layer components {
+  .wrap { width: min(71rem, 90%); margin-inline: auto; }
+  .block-section { border-top: 1px solid var(--color-border); padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .eyebrow { color: #7dcffa; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .record { display: grid; gap: .65rem; padding-block: 1.4rem; border-top: 1px solid var(--color-border); }
+  @media (min-width: 48rem) {
+    .record { grid-template-columns: 28% 1fr; gap: 2rem; }
+  }
+  .panel { padding: clamp(1.25rem, 2vw, 2rem); background: var(--color-card); border: 1px solid var(--color-border); border-radius: 1rem; }
+  .panel p, .record p { margin-top: .85rem; color: var(--color-muted-foreground); }
+  .skip { position: fixed; top: -10rem; z-index: 60; padding: .75rem; background: var(--color-background); }
+  .skip:focus { top: .5rem; left: .5rem; }
+}
+.hero-drift { animation: slow-drift 4s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

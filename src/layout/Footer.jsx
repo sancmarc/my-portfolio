@@ -1,4 +1,3 @@
-import { Heart } from "lucide-react";
 import {
   SlSocialFacebook,
   SlSocialLinkedin,
@@ -7,7 +6,7 @@ import {
 const socialLinks = [
   { icon: SlSocialGithub, href: "https://github.com/sancmarc", label: "GitHub" },
   { icon: SlSocialLinkedin, href: "https://www.linkedin.com/in/sanc-marc/", label: "LinkedIn" },
-  { icon: SlSocialFacebook, href: "https://www.facebook.com/share/18tkEqeC2G/", label: "Twitter" },
+  { icon: SlSocialFacebook, href: "https://www.facebook.com/share/18tkEqeC2G/", label: "Facebook" },
 ];
 
 const footerLinks = [
@@ -26,16 +25,16 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
-            <a href="#" className="text-xl font-bold tracking-tight">
+            <a href="#home" aria-label="MS. Back to top" className="text-xl font-bold tracking-tight">
               MS<span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground mt-2">
-              © {currentYear} Marco Polo Sanchez. All rights reserved.
+              © {currentYear} Marco Polo G. Sanchez. All rights reserved.
             </p>
           </div>
 
           {/* Links */}
-          <nav className="flex flex-wrap justify-center gap-6">
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-6">
             {footerLinks.map((link) => (
               <a
                 key={link.href}

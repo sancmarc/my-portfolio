@@ -1,3 +1,5 @@
+import { Enterprise } from './sections/Enterprise'
+import { Certifications } from './sections/Certifications'
 import { Navbar } from '@/layout/Navbar';
 import { Hero } from '@/sections/Hero';
 import { About } from '@/sections/About';
@@ -9,14 +11,16 @@ import { Footer } from '@/layout/Footer';
 function App() {
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen">
+      <a className="skip" href="#main">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <About />
-        <Projects />
         <Experience />
-       
+        <Enterprise />
+        <Projects />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

@@ -1,86 +1,39 @@
 import { Button } from '@/components/Button'
 import { Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
+const links = [
+  ['about', 'About'], ['experience', 'Experience'], ['projects', 'Enterprise IT'],
+  ['software', 'Software'], ['certifications', 'Certifications'],
 ]
 
-export const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0  transition-all duration-500 ${
-        isScrolled ? 'glass-strong py-3' : 'bg-transparent py-5'
-      }  z-50`}
-    >
-      <nav className='container mx-auto px-6 flex items-center justify-between'>
-        <a
-          href='#'
-          className='text-xl font-bold tracking-light hover:text-primary'
-        >
-          MS<span className='text-primary'>.</span>
-        </a>
-        {/* Desktop Navigation */}
-        <div className='hidden md:flex items-center gap-1'>
-          <div className='glass rounded-full px-2 py-1 flex items-center gap-1'>
-            {navLinks.map((link, index) => (
-              <a
-                key={index}
-                href={link.href}
-                className='px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-surface'
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+export function Navbar() {
+  const [open, setOpen] = useState(false)
+  const toggle = useRef(null)
+  return <header className="sticky top-0 z-50 bg-background/95 border-b border-border">
+    <nav aria-label="Main" className="wrap flex items-center justify-between h-17"
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
+      onKeyDown={e => {
+        if (open && e.key === 'Escape') {
+          setOpen(false)
+          toggle.current.focus()
+        }
+      }}>
+      <a className="text-2xl font-bold" aria-label="MS. Home" href="#home" onClick={() => setOpen(false)}>
+        MS<span className="text-secondary-foreground">.</span>
+      </a>
+      <button className="lg:hidden p-3" ref={toggle} aria-controls="links"
+        aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+        {open ? <X/> : <Menu/>}
+      </button>
+      <div id="links" onClick={() => setOpen(false)}
+        className={(open ? 'flex' : 'hidden') + ' absolute top-full inset-x-0 bg-background px-5 pb-4 flex-col max-h-[75dvh] overflow-auto lg:contents'}>
+        <div className="flex flex-col lg:flex-row lg:gap-3">
+          {links.map(([id, name]) =>
+            <a className="text-muted-foreground hover:text-white text-sm p-3" key={id} href={'#'+id}>{name}</a>)}
         </div>
-        {/* CTA Button */}
-        <div className='hidden md:block'>
-          <Button size='sm'> <a href="#contact"> Contact Me</a></Button>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          className='md:hidden p-2 text-foreground'
-          onClick={() => setIsMobileMenuOpen(prev => !prev)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className='md:hidden glass-strong animate-fade-in'>
-          <div className='container mx-auto px-6 py-6 flex flex-col gap-4'>
-            {navLinks.map((link, index) => (
-              <a
-                key={index}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className='text-lg text-muted-foreground hover:text-foregroundpy-2'
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <Button onClick={() => setIsMobileMenuOpen(false)}>
-              Contact Me
-            </Button>
-          </div>
-        </div>
-      )}
-    </header>
-  )
+        <Button href="#contact" className="self-center" size="sm">Contact</Button>
+      </div>
+    </nav>
+  </header>
 }
