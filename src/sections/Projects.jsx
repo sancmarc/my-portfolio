@@ -1,15 +1,23 @@
+import { Button } from "@/components/Button";
+
+const massageSite = "https://hshmassageph.com/";
+
 const projectsDev = [
   {
-    title: "Home Sweet Home Massage",
-    description:
-      "Developed a responsive WordPress website for Home Sweet Home Massage with a custom Gutenberg theme, English, Korean and Chinese pages, treatment listings and a wellness blog. Configured Rank Math SEO and Google Search Console to support search visibility. Following launch, the owner reported more calls from customers who found the business through Google.",
+    title: "Home Sweet Home Massage PH",
+    description: (
+      <>
+        I built a responsive website and online booking system for{" "}
+        <a href={massageSite} className="text-secondary-foreground underline underline-offset-4">
+          Home Sweet Home Massage PH
+        </a>. I integrated the Gutenberg editor into a custom WordPress theme
+        and worked on technical and local SEO. My multilingual SEO work covered
+        pages in English, Korean, and Chinese.
+      </>
+    ),
     image: "/previews/hsh.jpg",
-    tags: ["WordPress",
-      "Custom Template",
-      "SEO",
-      "SGE",
-      "Social Media"],
-    link: "https://hshmassageph.com/",
+    link: massageSite,
+    caseStudy: "https://docs.google.com/document/d/1otCOHXR6r5Cpa6nHlQ4N7Em07l3u_SfyQaiU5Gaj9Qw/edit?usp=drive_link",
   },
   {
     title: "Virtu-ph.com",
@@ -93,14 +101,23 @@ export function Projects() {
     <p className="eyebrow">Development portfolio</p>
     <h2>Software & websites</h2>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {projectsDev.map(({title, image, description, tags, link, github}) =>
+      {projectsDev.map(({title, image, description, tags, link, github, caseStudy}) =>
         <article className="panel overflow-hidden" key={title}>
           {image && <img className="aspect-video w-full object-cover object-top rounded-lg mb-5"
             loading="lazy" decoding="async" src={image} alt={title + ' screenshot'}/>}
           <h3>{title}</h3>
           <p>{description}</p>
-          <p className="text-sm">{tags.join(' · ')}</p>
-          {(link || github) && <a className="inline-block pt-4 text-secondary-foreground hover:underline"
+          {tags && <p className="text-sm">{tags.join(' · ')}</p>}
+          {caseStudy ? (
+            <div className="mt-5 flex flex-col gap-3 text-center">
+              <Button href={caseStudy} className="justify-center">
+                Read SEO Case Study<span className="sr-only"> for {title}</span>
+              </Button>
+              <a href={link} className="rounded-full border border-secondary-foreground px-4 py-3 font-medium text-secondary-foreground hover:bg-secondary">
+                Visit Live Website<span className="sr-only"> for {title}</span>
+              </a>
+            </div>
+          ) : (link || github) && <a className="inline-block pt-4 text-secondary-foreground hover:underline"
             href={link || github}>
             {link ? 'Visit website' : 'View on GitHub'}<span className="sr-only"> for {title}</span> <span aria-hidden="true">&nearr;</span>
           </a>}
